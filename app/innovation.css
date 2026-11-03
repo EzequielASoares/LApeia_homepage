@@ -9,5 +9,20 @@
 .innovation-large img { height: 480px; }
 .innovation figcaption { display: flex; gap: 10px; padding: 12px 0; border-bottom: 1px solid rgba(23, 27, 32, .26); color: #26313a; font-size: 11px; font-weight: 700; }
 .innovation figcaption span { color: #b14e31; }
+@media (hover: hover) and (pointer: fine) {
+  .innovation figure { position: relative; transition: transform 480ms cubic-bezier(.22, 1, .36, 1); }
+  .innovation img { filter: grayscale(1) contrast(.98); transition: filter 480ms cubic-bezier(.22, 1, .36, 1); }
+  .innovation figcaption { transition: color 480ms cubic-bezier(.22, 1, .36, 1), border-color 480ms cubic-bezier(.22, 1, .36, 1); }
+  .innovation figure:hover { z-index: 1; transform: scale(1.1); }
+  .innovation figure:hover img { filter: grayscale(0) saturate(.72) contrast(.98); }
+  .innovation figure:hover figcaption { color: #244866; border-color: #244866; }
+  .innovation-gallery:has(figure:nth-child(1):hover) figure:nth-child(n+2) { transform: translateX(10%); }
+  .innovation-gallery:has(figure:nth-child(2):hover) figure:first-child { transform: translateX(-10%); }
+  .innovation-gallery:has(figure:nth-child(2):hover) figure:last-child { transform: translateX(10%); }
+  .innovation-gallery:has(figure:nth-child(3):hover) figure:nth-child(-n+2) { transform: translateX(-10%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .innovation figure, .innovation img, .innovation figcaption { transition: none; }
+}
 @media (max-width: 800px) { .innovation-heading { grid-template-columns: 1fr; gap: 22px; margin-bottom: 35px; }.innovation-gallery { grid-template-columns: 1fr 1fr; }.innovation-large { grid-column: 1 / -1; }.innovation-large img { height: 400px; }.innovation img { height: 280px; } }
 @media (max-width: 480px) { .innovation-gallery { grid-template-columns: 1fr; }.innovation-large { grid-column: auto; }.innovation-large img, .innovation img { height: 300px; }.innovation h2 { letter-spacing: -2px; } }
