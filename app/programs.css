@@ -5,8 +5,10 @@
 .program-grid .module { position: relative; z-index: 2; min-height: 510px; padding: 22px; border: 0; }
 .program-grid .module-top { font-size: 8px; }
 .program-grid .module-top span:last-child { text-align: right; }
-.titan-program { overflow: hidden; color: #fff; background: linear-gradient(180deg, rgba(3,7,12,.16), rgba(3,7,12,.87)), url("https://titan.ect.ufrn.br/static/img/titan/home/stellar.png") center / cover; background-color: #0d1722; }
-.titan-program:before { content: ""; position: absolute; inset: 0; background: radial-gradient(circle at 55% 25%, rgba(221,214,205,.4), transparent 27%), radial-gradient(circle at 80% 55%, rgba(111,141,166,.23), transparent 42%); }
+.titan-program { overflow: hidden; color: #fff; background-color: #0d1722; }
+.titan-program:before { content: ""; position: absolute; z-index: 0; inset: 0; background: linear-gradient(180deg, rgba(3,7,12,.16), rgba(3,7,12,.87)), url("/images/titan-banner.jpg") center / cover; filter: grayscale(1); }
+.titan-program:after { content: ""; position: absolute; z-index: 0; inset: 0; background: #2b2b2b; opacity: 0; pointer-events: none; transition: opacity 450ms ease; }
+.titan-program:hover:after, .titan-program:focus-visible:after { opacity: 1; }
 .titan-program > * { position: relative; z-index: 1; }
 .titan-site-logo { display: grid; place-items: center; width: 74px; height: 74px; margin: 18px 0 23px; border: 1px solid rgba(255,255,255,.8); border-radius: 50%; color: #fff; font: 400 16px Georgia, serif; }
 .program-grid h3 { margin-bottom: 17px; font-family: "Helvetica Neue", Arial, Helvetica, sans-serif !important; font-size: clamp(24px, 2.6vw, 39px); font-weight: 700; letter-spacing: -1.5px; line-height: .95; }
@@ -14,8 +16,11 @@
 .program-grid .module-bottom { border-top-color: rgba(255,255,255,.4); }
 .program-tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 22px; }
 .program-tags span { padding: 6px 8px; border: 1px solid currentColor; font-size: 7px; font-weight: 700; letter-spacing: .7px; }
-.comet-program { color: #1d2429; background: #f8f8f5; box-shadow: inset 0 0 0 1px #d6dde0; }
-.comet-program .module-top, .comet-program .module-bottom { border-color: #bdc9cf; }
+.comet-program { overflow: hidden; color: #fff; background: linear-gradient(180deg, rgba(3,7,12,.16), rgba(3,7,12,.87)), url("/images/cometa-banner.png") center / cover; background-color: #0d1722; box-shadow: inset 0 0 0 1px rgba(255,255,255,.35); }
+.comet-program:before { content: ""; position: absolute; inset: 0; background: #b85f38; opacity: 0; pointer-events: none; transition: opacity 450ms ease; }
+.comet-program:hover:before, .comet-program:focus-visible:before { opacity: 1; }
+.comet-program > * { position: relative; z-index: 1; }
+.comet-program .module-top, .comet-program .module-bottom { border-color: rgba(255,255,255,.4); }
 .cometa-site-logo { display: flex; flex-direction: column; margin: 26px 0 28px; font: 800 clamp(24px, 2.5vw, 37px)/.82 "Helvetica Neue", Arial, sans-serif; letter-spacing: -1.5px; }
 .cometa-site-logo b:last-child { color: #68a9d7; }
 .future-program { color: #151515; background: #fbfbf8; border: 1px dashed #778087 !important; }
@@ -23,6 +28,7 @@
 .future-program .module-top span:last-child { display: none; }
 .future-program .module-bottom { border-top: 1px dashed #889094; color: #3e464a; }
 .future-program .module-body { display: flex; flex-direction: column; justify-content: center; }
+@media (prefers-reduced-motion: reduce) { .titan-program:after, .comet-program:before { transition: none; } }
 .future-number { display: inline-flex; align-items: center; justify-content: center; width: 42px; height: 42px; margin-bottom: 22px; border: 1px solid #1d2327; border-radius: 50%; font-size: 10px; font-weight: 700; }
 .future-program h3 { font-size: clamp(20px, 2vw, 29px); }
 .future-route { position: absolute; z-index: 1; top: 52%; right: -9vw; left: 53%; height: 2px; background: repeating-linear-gradient(90deg, #323b40 0 6px, transparent 6px 15px); }
