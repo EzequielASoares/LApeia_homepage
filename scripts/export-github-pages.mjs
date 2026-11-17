@@ -1,5 +1,6 @@
 import { spawn } from "node:child_process";
-import { mkdir, rename, writeFile } from "node:fs/promises";
+import { mkdir, readdir, readFile, rename, writeFile } from "node:fs/promises";
+import path from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
 
 const port = 4173;
@@ -44,6 +45,28 @@ try {
   // aplica esse prefixo pela URL do repositório, então os assets precisam
   // ficar na raiz do artefato publicado.
   await rename("dist/client/LApeia_homepage/_next", "dist/client/_next");
+  const cssDirectory = "dist/client/_next/static/css";
+  const nextStaticImagePrefix = new RegExp(
+    `url\\((["']?)(?:${publicPath})?/_next/static/images/`,
+    "g",
+  );
+  for (const entry of await readdir(cssDirectory, { withFileTypes: true })) {
+    if (!entry.isFile() || !entry.name.endsWith(".css")) continue;
+    const cssPath = path.join(cssDirectory, entry.name);
+    const css = await readFile(cssPath, "utf8");
+    await writeFile(
+      cssPath,
+      css
+        .replace(
+          nextStaticImagePrefix,
+          `url($1${publicPath}/images/`,
+        )
+        .replace(
+          /url\((["']?)\/images\//g,
+          `url($1${publicPath}/images/`,
+        ),
+    );
+  }
   await writeFile("dist/client/index.html", githubPagesHtml);
   console.log("GitHub Pages: página estática criada em dist/client/index.html");
 } finally {
