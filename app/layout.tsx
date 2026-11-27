@@ -6,6 +6,7 @@ import "./institutional.css";
 import "./programs.css";
 import "./program-journey.css";
 import "./responsive-nav.css";
+import "./print-service.css";
 
 export const metadata: Metadata = {
   title: "LaPEIA — ECT/UFRN",

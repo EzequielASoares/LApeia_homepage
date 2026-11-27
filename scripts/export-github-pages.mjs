@@ -16,12 +16,12 @@ const server = spawn(process.execPath, [
   String(port),
 ], { stdio: "inherit" });
 
-async function getHomepage() {
+async function getPage(route) {
   let latestError;
 
   for (let attempt = 0; attempt < 40; attempt += 1) {
     try {
-      const response = await fetch(`${root}${publicPath}/`);
+      const response = await fetch(`${root}${publicPath}${route}`);
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       return response.text();
     } catch (error) {
@@ -33,12 +33,16 @@ async function getHomepage() {
   throw latestError ?? new Error("Não foi possível iniciar a exportação estática.");
 }
 
-try {
-  const html = await getHomepage();
-  const githubPagesHtml = html
+function addPublicPathToAssets(html) {
+  return html
     .replaceAll('href="/images/', `href="${publicPath}/images/`)
     .replaceAll('src="/images/', `src="${publicPath}/images/`)
     .replaceAll('href="/favicon.svg"', `href="${publicPath}/favicon.svg"`);
+}
+
+try {
+  const homepageHtml = await getPage("/");
+  const servicePageHtml = await getPage("/servicos/impressao-3d/");
 
   await mkdir("dist/client", { recursive: true });
   // O build usa o basePath para criar os chunks em uma subpasta. O Pages já
@@ -67,7 +71,13 @@ try {
         ),
     );
   }
-  await writeFile("dist/client/index.html", githubPagesHtml);
+  const servicePageDirectory = "dist/client/servicos/impressao-3d";
+  await mkdir(servicePageDirectory, { recursive: true });
+  await writeFile("dist/client/index.html", addPublicPathToAssets(homepageHtml));
+  await writeFile(
+    path.join(servicePageDirectory, "index.html"),
+    addPublicPathToAssets(servicePageHtml),
+  );
   console.log("GitHub Pages: página estática criada em dist/client/index.html");
 } finally {
   server.kill("SIGTERM");
