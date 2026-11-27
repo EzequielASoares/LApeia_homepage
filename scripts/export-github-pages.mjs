@@ -37,7 +37,11 @@ function addPublicPathToAssets(html) {
   return html
     .replaceAll('href="/images/', `href="${publicPath}/images/`)
     .replaceAll('src="/images/', `src="${publicPath}/images/`)
-    .replaceAll('href="/favicon.svg"', `href="${publicPath}/favicon.svg"`);
+    .replaceAll('href="/favicon.svg"', `href="${publicPath}/favicon.svg"`)
+    .replaceAll(
+      'href="/servicos/impressao-3d/"',
+      `href="${publicPath}/servicos/impressao-3d/"`,
+    );
 }
 
 try {
