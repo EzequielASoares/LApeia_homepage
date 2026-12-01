@@ -1,8 +1,8 @@
 "use client";
 
+/* eslint-disable @next/next/no-html-link-for-pages, @next/next/no-location-assign-relative-destination -- Static GitHub Pages requires full document navigation. */
+
 import { useState, type ChangeEvent, type FormEvent } from "react";
-import Link from "next/link";
-import { useRouter } from "next/navigation";
 import {
   ArrowLeft,
   ArrowUpRight,
@@ -90,7 +90,6 @@ const profileFields: Record<
 };
 
 export default function Impressao3DPage() {
-  const router = useRouter();
   const [technology, setTechnology] = useState("fdm");
   const [quantity, setQuantity] = useState(1);
   const [profile, setProfile] = useState("");
@@ -107,9 +106,8 @@ export default function Impressao3DPage() {
     event.preventDefault();
     try {
       const request = createLocalPrintRequest();
-      router.push(
-        `/servicos/impressao-3d/status?id=${encodeURIComponent(request.id)}`,
-      );
+      const currentDirectory = window.location.pathname.replace(/\/?$/, "/");
+      window.location.href = `${currentDirectory}status/?id=${encodeURIComponent(request.id)}`;
     } catch (error) {
       setNotice(
         error instanceof Error
@@ -122,23 +120,23 @@ export default function Impressao3DPage() {
   return (
     <main className="print-page">
       <header className="print-header">
-        <Link className="print-wordmark" href="/" aria-label="LaPEIA, página inicial">
+        <a className="print-wordmark" href="/" aria-label="LaPEIA, página inicial">
           <span className="print-brand-mark" aria-hidden="true">✳</span>
           <span>LaPEIA<small>ECT · UFRN</small></span>
-        </Link>
+        </a>
         <nav className="print-nav" aria-label="Navegação da página">
-          <Link href="/#iniciativas">Iniciativas</Link>
-          <Link href="/servicos/impressao-3d/status">Consultar status</Link>
-          <Link className="print-nav-cta" href="/#iniciativas">
+          <a href="/#iniciativas">Iniciativas</a>
+          <a href="/servicos/impressao-3d/status/">Consultar status</a>
+          <a className="print-nav-cta" href="/#iniciativas">
             Serviços do Lab <ArrowUpRight aria-hidden="true" size={14} />
-          </Link>
+          </a>
         </nav>
       </header>
 
       <section className="print-intro">
-        <Link className="print-back" href="/#iniciativas">
+        <a className="print-back" href="/#iniciativas">
           <ArrowLeft aria-hidden="true" size={15} /> Voltar ao ecossistema
-        </Link>
+        </a>
         <div className="print-intro-content">
           <p className="print-eyebrow"><span /> 04 — SERVIÇOS DO LAB</p>
           <div className="print-title-row">
@@ -373,12 +371,12 @@ export default function Impressao3DPage() {
       </section>
 
       <footer className="print-footer">
-        <Link className="print-wordmark" href="/" aria-label="LaPEIA, página inicial">
+        <a className="print-wordmark" href="/" aria-label="LaPEIA, página inicial">
           <span className="print-brand-mark" aria-hidden="true">✳</span>
           <span>LaPEIA<small>ECT · UFRN</small></span>
-        </Link>
+        </a>
         <span>Laboratório de Pesquisa, Extensão e Inovação em Astronomia</span>
-        <Link href="/servicos/impressao-3d/status">Consultar status <ArrowUpRight size={14} /></Link>
+        <a href="/servicos/impressao-3d/status/">Consultar status <ArrowUpRight size={14} /></a>
       </footer>
     </main>
   );

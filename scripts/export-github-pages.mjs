@@ -19,14 +19,14 @@ const server = spawn(process.execPath, [
 async function getPage(route) {
   let latestError;
 
-  for (let attempt = 0; attempt < 40; attempt += 1) {
+  for (let attempt = 0; attempt < 100; attempt += 1) {
     try {
       const response = await fetch(`${root}${publicPath}${route}`);
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       return response.text();
     } catch (error) {
       latestError = error;
-      await delay(150);
+      await delay(200);
     }
   }
 
@@ -38,15 +38,15 @@ function addPublicPathToAssets(html) {
     .replaceAll('href="/images/', `href="${publicPath}/images/`)
     .replaceAll('src="/images/', `src="${publicPath}/images/`)
     .replaceAll('href="/favicon.svg"', `href="${publicPath}/favicon.svg"`)
-    .replaceAll(
-      'href="/servicos/impressao-3d/"',
-      `href="${publicPath}/servicos/impressao-3d/"`,
-    );
+    .replaceAll('href="/servicos/', `href="${publicPath}/servicos/`)
+    .replaceAll('href="/#', `href="${publicPath}/#`)
+    .replaceAll('href="/"', `href="${publicPath}/"`);
 }
 
 try {
   const homepageHtml = await getPage("/");
   const servicePageHtml = await getPage("/servicos/impressao-3d/");
+  const statusPageHtml = await getPage("/servicos/impressao-3d/status/");
 
   await mkdir("dist/client", { recursive: true });
   // O build usa o basePath para criar os chunks em uma subpasta. O Pages já
@@ -77,10 +77,16 @@ try {
   }
   const servicePageDirectory = "dist/client/servicos/impressao-3d";
   await mkdir(servicePageDirectory, { recursive: true });
+  const statusPageDirectory = path.join(servicePageDirectory, "status");
+  await mkdir(statusPageDirectory, { recursive: true });
   await writeFile("dist/client/index.html", addPublicPathToAssets(homepageHtml));
   await writeFile(
     path.join(servicePageDirectory, "index.html"),
     addPublicPathToAssets(servicePageHtml),
+  );
+  await writeFile(
+    path.join(statusPageDirectory, "index.html"),
+    addPublicPathToAssets(statusPageHtml),
   );
   console.log("GitHub Pages: página estática criada em dist/client/index.html");
 } finally {

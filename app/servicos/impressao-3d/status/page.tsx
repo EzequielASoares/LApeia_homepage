@@ -1,14 +1,28 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
-import Link from "next/link";
-import { useSearchParams } from "next/navigation";
+/* eslint-disable @next/next/no-html-link-for-pages -- Static GitHub Pages requires full document navigation. */
+
+import { useState, useSyncExternalStore, type FormEvent } from "react";
 import { ArrowLeft, ArrowUpRight, CheckCircle2, Search } from "lucide-react";
 import { findLocalPrintRequest, type LocalPrintRequest } from "@/lib/print-requests";
 
+function subscribeToLocation(callback: () => void) {
+  window.addEventListener("popstate", callback);
+  return () => window.removeEventListener("popstate", callback);
+}
+
+function getRequestIdFromLocation() {
+  return new URLSearchParams(window.location.search).get("id");
+}
+
 export default function StatusImpressao3DPage() {
-  const searchParams = useSearchParams();
-  const [id, setId] = useState(searchParams.get("id") ?? "");
+  const requestIdFromUrl = useSyncExternalStore(
+    subscribeToLocation,
+    getRequestIdFromLocation,
+    () => null,
+  );
+  const [enteredId, setEnteredId] = useState<string | null>(null);
+  const id = enteredId ?? requestIdFromUrl ?? "";
   const [request, setRequest] = useState<LocalPrintRequest | null>(null);
   const [message, setMessage] = useState("");
 
@@ -37,23 +51,23 @@ export default function StatusImpressao3DPage() {
   return (
     <main className="print-page">
       <header className="print-header">
-        <Link className="print-wordmark" href="/" aria-label="LaPEIA, página inicial">
+        <a className="print-wordmark" href="/" aria-label="LaPEIA, página inicial">
           <span className="print-brand-mark" aria-hidden="true">✳</span>
           <span>LaPEIA<small>ECT · UFRN</small></span>
-        </Link>
+        </a>
         <nav className="print-nav" aria-label="Navegação da página">
-          <Link href="/servicos/impressao-3d">Nova solicitação</Link>
-          <Link href="/#iniciativas">Iniciativas</Link>
-          <Link className="print-nav-cta" href="/servicos/impressao-3d">
+          <a href="/servicos/impressao-3d/">Nova solicitação</a>
+          <a href="/#iniciativas">Iniciativas</a>
+          <a className="print-nav-cta" href="/servicos/impressao-3d/">
             Impressão 3D <ArrowUpRight aria-hidden="true" size={14} />
-          </Link>
+          </a>
         </nav>
       </header>
 
       <section className="print-intro print-status-intro">
-        <Link className="print-back" href="/servicos/impressao-3d">
+        <a className="print-back" href="/servicos/impressao-3d/">
           <ArrowLeft aria-hidden="true" size={15} /> Nova solicitação
-        </Link>
+        </a>
         <div className="print-intro-content">
           <p className="print-eyebrow"><span /> 04 — SERVIÇOS DO LAB</p>
           <div className="print-title-row">
@@ -93,7 +107,7 @@ export default function StatusImpressao3DPage() {
                 name="requestId"
                 value={id}
                 onChange={(event) => {
-                  setId(event.target.value);
+                  setEnteredId(event.target.value);
                   setMessage("");
                   setRequest(null);
                 }}
@@ -136,9 +150,9 @@ export default function StatusImpressao3DPage() {
             Esta prévia salva somente o ID e o status neste navegador. A consulta
             de solicitações reais depende da integração com o backend.
           </p>
-          <Link className="print-status-back-link" href="/servicos/impressao-3d">
+          <a className="print-status-back-link" href="/servicos/impressao-3d/">
             Fazer uma nova solicitação <ArrowUpRight size={14} aria-hidden="true" />
-          </Link>
+          </a>
         </div>
 
         <aside className="print-aside">
@@ -162,12 +176,12 @@ export default function StatusImpressao3DPage() {
       </section>
 
       <footer className="print-footer">
-        <Link className="print-wordmark" href="/" aria-label="LaPEIA, página inicial">
+        <a className="print-wordmark" href="/" aria-label="LaPEIA, página inicial">
           <span className="print-brand-mark" aria-hidden="true">✳</span>
           <span>LaPEIA<small>ECT · UFRN</small></span>
-        </Link>
+        </a>
         <span>Laboratório de Pesquisa, Extensão e Inovação em Astronomia</span>
-        <Link href="/servicos/impressao-3d">Nova solicitação <ArrowUpRight size={14} /></Link>
+        <a href="/servicos/impressao-3d/">Nova solicitação <ArrowUpRight size={14} /></a>
       </footer>
     </main>
   );
