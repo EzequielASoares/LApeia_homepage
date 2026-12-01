@@ -1,5 +1,5 @@
 import { spawn } from "node:child_process";
-import { mkdir, readdir, readFile, rename, writeFile } from "node:fs/promises";
+import { mkdir, readdir, readFile, rename, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
 
@@ -45,8 +45,6 @@ function addPublicPathToAssets(html) {
 
 try {
   const homepageHtml = await getPage("/");
-  const servicePageHtml = await getPage("/servicos/impressao-3d/");
-  const statusPageHtml = await getPage("/servicos/impressao-3d/status/");
 
   await mkdir("dist/client", { recursive: true });
   // O build usa o basePath para criar os chunks em uma subpasta. O Pages já
@@ -75,19 +73,8 @@ try {
         ),
     );
   }
-  const servicePageDirectory = "dist/client/servicos/impressao-3d";
-  await mkdir(servicePageDirectory, { recursive: true });
-  const statusPageDirectory = path.join(servicePageDirectory, "status");
-  await mkdir(statusPageDirectory, { recursive: true });
+  await rm("dist/client/servicos/impressao-3d", { recursive: true, force: true });
   await writeFile("dist/client/index.html", addPublicPathToAssets(homepageHtml));
-  await writeFile(
-    path.join(servicePageDirectory, "index.html"),
-    addPublicPathToAssets(servicePageHtml),
-  );
-  await writeFile(
-    path.join(statusPageDirectory, "index.html"),
-    addPublicPathToAssets(statusPageHtml),
-  );
   console.log("GitHub Pages: página estática criada em dist/client/index.html");
 } finally {
   server.kill("SIGTERM");

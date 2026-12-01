@@ -1,5 +1,5 @@
 /* A quieter academic system: direct typography and no decorative drafting grid. */
-h1, h2, h3, .wordmark, .lead, .section-top > p:last-child, .module-symbol {
+h1, h2, h3, .wordmark, .lead, .module-symbol {
   font-family: "Helvetica Neue", Arial, Helvetica, sans-serif !important;
 }
 

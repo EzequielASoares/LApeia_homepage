@@ -149,7 +149,7 @@ export default function Impressao3DPage() {
             </div>
             <div className="print-stamp" aria-hidden="true">
               <Printer size={25} strokeWidth={1.4} />
-              <span>PROTOTIPAGEM<br />E FABRICAÇÃO</span>
+              <span>PROTOTIPAGEM 3D</span>
             </div>
           </div>
         </div>
